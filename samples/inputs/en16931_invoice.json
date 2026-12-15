@@ -1,0 +1,9 @@
+{
+  "profile": "XRechnung-3.0",
+  "invoiceNumber": "INV-2026-0001",
+  "issueDate": "2026-12-15",
+  "currency": "EUR",
+  "seller": {"name": "Demo Supplier GmbH", "vatId": "DE000000000", "country": "DE"},
+  "buyer": {"name": "Demo Buyer AG", "leitwegId": "991-12345-67", "country": "DE"},
+  "lines": [{"name": "Software License Demo", "qty": 1, "unitPrice": 990.00, "vatRate": 19.0}]
+}

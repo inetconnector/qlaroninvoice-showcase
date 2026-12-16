@@ -1,22 +1,18 @@
-#!/usr/bin/env python3
-"""CleanInvoice v1.0.0 — Zero-Dependency Python Quickstart (ctypes / Offline Sample)."""
-import ctypes
-import os
+"""CleanInvoice Quickstart — Real EN 16931 invoice builder & JSON export."""
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cleaninvoice import InvoiceBuilder
 
-SAMPLE = Path(__file__).resolve().parents[2] / "samples" / "inputs" / "en16931_invoice.json"
-
-def main() -> None:
-    payload = SAMPLE.read_text(encoding="utf-8")
-    lib_path = os.environ.get("RENDERLABELS_SDK_LIB")
-    if lib_path and Path(lib_path).is_file():
-        lib = ctypes.CDLL(lib_path)
-        print(f"Loaded native SDK library: {lib_path} ({lib})")
-    else:
-        print("CleanInvoice v1.0.0 Showcase Ready")
-        print(f"Sample fixture loaded: {SAMPLE.name} ({len(payload)} bytes)")
-        print("Download native SDK archive: https://renderlabels.com/cleaninvoice/cleaninvoice-sdk-1.0.0.zip")
-        print("Or set RENDERLABELS_SDK_LIB=/path/to/cleaninvoice_ffi.dll|.so")
+def main():
+    lib_path = sys.argv[1] if len(sys.argv) > 1 else None
+    with InvoiceBuilder(lib_path) as inv:
+        inv.set_property("invoice_number", "INV-2026-001")
+        inv.set_property("currency", "EUR")
+        inv.add_line("Software License", 1.0, 990.0, 19.0)
+        js = inv.export_json()
+        assert "INV-2026-001" in js
+        print(f"PASS cleaninvoice quickstart: json={len(js)}B")
 
 if __name__ == "__main__":
     main()

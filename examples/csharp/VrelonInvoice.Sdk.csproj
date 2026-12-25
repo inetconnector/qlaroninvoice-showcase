@@ -4,10 +4,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>CleanInvoice.Sdk</AssemblyName>
-    <RootNamespace>RenderLabels.CleanInvoice</RootNamespace>
+    <AssemblyName>VrelonInvoice.Sdk</AssemblyName>
+    <RootNamespace>RenderLabels.VrelonInvoice</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="CleanInvoiceSdk.cs" />
+    <Compile Include="VrelonInvoiceSdk.cs" />
   </ItemGroup>
 </Project>

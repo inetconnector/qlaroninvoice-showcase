@@ -1,10 +1,10 @@
 Imports System
-Imports RenderLabels.CleanInvoice
+Imports RenderLabels.VrelonInvoice
 
 Module Program
     Function Main() As Integer
         Dim ev As Integer = 0
-        Using inv As New CleanInvoiceBuilder()
+        Using inv As New VrelonInvoiceBuilder()
             AddHandler inv.LineAdding, Sub(s, e)
                                            ev += 1
                                            If e.Description = "BLOCKED" Then e.Cancel = True
@@ -15,7 +15,7 @@ Module Program
             If inv.AddLineItem("BLOCKED", 1, 1, 19) >= 0 Then Return 1
             Dim js = inv.ExportJson()
             If Not js.Contains("1190.00") OrElse ev < 3 Then Return 2
-            Console.WriteLine($"VB.NET CleanInvoice OO SDK PASS (events={ev}, json={js.Length}B)")
+            Console.WriteLine($"VB.NET VrelonInvoice OO SDK PASS (events={ev}, json={js.Length}B)")
         End Using
         Return 0
     End Function

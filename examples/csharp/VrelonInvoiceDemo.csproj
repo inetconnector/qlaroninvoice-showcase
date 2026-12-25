@@ -8,6 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
-    <ProjectReference Include="CleanInvoice.Sdk.csproj" />
+    <ProjectReference Include="VrelonInvoice.Sdk.csproj" />
   </ItemGroup>
 </Project>
